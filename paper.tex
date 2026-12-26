@@ -1,0 +1,1536 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|_E}
+\newcommand{\pnorm}[2]{\left\|#1\right\|_{L^{#2}(\PP)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\law}{\Longrightarrow}
+\newcommand{\dt}{\partial_t}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cp}{C_*}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\operatorname{Var}}
+\hypersetup{pdftitle={Sharp bounds for the two-scale cap covering conjecture},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp bounds for the two-scale\\ cap covering conjecture\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+The two-scale conjecture of Bárány and Reitzner for economic
+cap coverings holds in dimensions two and three and fails in
+every higher dimension. The conjecture asks how much the sum of
+the coarse caps’ intersections with the fine wet part can increase
+when the fine covering is counted with multiplicity.
+In dimension three we prove the stronger
+comparison for each coarse cap separately. In dimension four the
+optimal loss is logarithmic in the reciprocal coarse volume \(1/T\).
+For \(d\ge5\) the sharp order is
+\(T^{-(d-4)/(2d)}(\log(1/T))^{-d/(2(d-2)(d-1))}\). We count the fine
+caps crossing a given section twice, first by their slopes and then
+by exchanging endpoints between two levels. Grouping the sections
+by the volume of their centres’ full Macbeath regions gives a summable
+estimate below dimension four. Above dimension four a further
+count across intermediate heights recovers the negative
+logarithmic power. The examples balance a short circular sector
+against a long polyhedral sector sharing the same end.
+
+\section{The two-scale comparison}
+
+For a convex body \(K\subset\R^d\), write \(|\cdot|\) for volume
+and call the intersection of \(K\) with a closed half-space a cap.
+The depth and the wet part are
+\[
+ v_K(x)=\inf_{C\ni x}|C|,\qquad
+ W_K(t)=\{x\in K:v_K(x)\le t\},
+\]
+where the infimum is over caps. Throughout, a covering at scale
+\(s\) is a finite list of caps \(C_j\) satisfying the following
+conditions with a fixed constant \(B\ge1\).
+\begin{enumerate}
+\item Every cap of volume at most \(s\) is contained in some \(C_j\).
+\item Each \(C_j\) has volume at most \(Bs\) and contains a
+measurable set \(E_j\) of volume at least \(s/B\), with all
+the \(E_j\) pairwise disjoint up to null sets.
+\end{enumerate}
+The economic cap coverings in Bárány and Reitzner~\cite[Theorem~3.2]{BR}
+satisfy both conditions with a dimensional \(B\) for small \(s/|K|\).
+
+For coverings \(D_i\) and \(C_j\) at scales \(T\) and \(t\), respectively,
+put
+\[
+ I(T,t)=\sum_i\sum_j |D_i\cap C_j|,\qquad
+ J(T,t)=\sum_i |D_i\cap W_K(t)|.
+\]
+Bárány and Reitzner~\cite[pp.~1998--1999]{BR} conjectured
+\(I(T,t)\lesssim_d J(T,t)\) for all bodies of volume one and
+sufficiently small \(T\) and \(0<t\le qT\).
+Their statement takes \(q>1\). The version in
+Bárány and Steiger~\cite[Conjecture~2.3]{BS} takes \(0<q<1\).
+The reverse bound \(J\le I\) follows directly by covering the wet part.
+Bárány and Steiger proved the planar bound in the stronger form
+of a comparison for each coarse cap separately for sufficiently
+small \(t/T\).
+
+\begin{theorem}\label{th:main}
+Fix \(d\ge2\), \(B,Q\ge1\) and let \(|K|=1\).
+For all sufficiently small \(T>0\) and \(0<t\le QT\),
+\[
+  I(T,t)\le C(d,B,Q) J(T,t)
+  \begin{cases}
+   1,&d=2,3,\\
+   \log(1/T),&d=4,\\
+   T^{-(d-4)/(2d)}(\log(1/T))^{-\nu},&d\ge5 .
+  \end{cases}
+\]
+Here \(\nu=d/(2(d-2)(d-1))\) for \(d\ge5\).
+In dimensions two and three, for every cap \(D\)
+with \(T/B\le |D|\le BT\) one has
+\[
+      \sum_j |C_j\cap D|\le C(d,B,Q) |W_K(t)\cap D|.
+\]
+For each \(d\ge4\) and every sufficiently small \(T>0\)
+there exists a body of volume one such that every pair of
+coverings satisfies, for all sufficiently small \(t>0\)
+depending on the body and \(T\),
+\[
+ \frac{I(T,t)}{J(T,t)}
+ \ge c(d,B)
+ \begin{cases}
+  \log(1/T),& d=4,\\
+  T^{-(d-4)/(2d)}(\log(1/T))^{-\nu},&d\ge5.
+ \end{cases}
+\]
+\end{theorem}
+
+The distinction in dimension three also concerns a remark
+in~\cite[p.~175, after Conjecture~2.3]{BS}, also made in
+\cite[p.~1999]{BR}. That remark suggests
+failure of the individual comparison on a truncated cone already
+for \(d=3\). The displayed lower bound there holds in every
+dimension by covering the wet part. Our upper bound applies to
+all three-dimensional bodies, including that example.
+
+The proposed comparison was a sufficient geometric condition for
+upper variance bounds on random polytopes. Those bounds can instead
+be obtained with a single-scale second moment, as in the public
+proof of Vázquez Velasco~\cite{VV}. A sharp range of powers for the
+one-scale visibility estimate is given in~\cite{Nie}.
+The two-scale question asks for a comparison against a much smaller
+quantity when the wet volume concentrates in one sector.
+
+To see the source of the difficulty, take a long cap along a generator
+of a circular cone and intersect it with a cap cutting off the vertex.
+Now replace the vertex cap by many caps entering from other directions.
+Each of these caps can contribute to the sum of intersections.
+The difficulty is to keep their total contribution to the denominator
+small. We arrange that the many incoming caps lie in a sector flat
+at the finer scale. A second sector remains circular but ends much
+closer to the vertex. Sections~\ref{sec:packing}--\ref{sec:sharp} give the upper
+bounds. Starting in Section~\ref{sec:body} we quantify the
+imbalance in the examples, including the effect of all other
+coarse caps.
+
+\section{Packing on a section}\label{sec:packing}
+
+We first prove the upper bounds. Until the counterexample,
+\(K\) is an arbitrary convex body of volume one. The constants
+in \(\lesssim,\gtrsim,\asymp\) may depend on \(d,B,Q\).
+Set
+\[
+              k=d-1,\qquad \rho=\frac{k-1}{k+1}=\frac{d-2}d .
+\]
+In a section, \(|\cdot|\) denotes Lebesgue measure of the
+corresponding dimension.
+
+\subsection{Symmetric regions and wet volume}
+
+For an interior point \(x\) of a convex body \(F\) write
+\[
+ M_F(x)=(F-x)\cap(x-F),\qquad s_F(x)=|M_F(x)|.
+\]
+The region \(x+M_F(x)\) is the Macbeath region of \(x\).
+We recall the comparisons needed below. If \(x'\in x+\alpha M_F(x)\),
+\(0<\alpha<1\), then
+\begin{equation}\label{eq:mac}
+ (1-\alpha)M_F(x)\subset M_F(x')
+               \subset(1+\alpha)M_F(x).
+\end{equation}
+The first inclusion is convexity. For the second, combine
+\(x'\pm v\in F\) with \(x-(x'-x)/\alpha\in F\) in proportions
+\(1:\alpha\). In particular, when two contracted regions meet,
+their centred bodies are comparable by inclusion with constants
+depending on the contraction, and the difference of the centres
+belongs to a fixed multiple of either centred body.
+
+For a cap \(C=\{g\le1\}\) in \(F\), where \(g\) is affine and
+\(\min_F g=0\), let \(C^a=\{g\le a\}\cap F\) for \(a\ge1\).
+Contraction towards a minimum gives \(|C^a|\le a^{\dim F}|C|\).
+If \(x\in C\), opposite points give \(x+M_F(x)\subset C^2\).
+If also \(s_F(x)\gtrsim |C|\), then
+\begin{equation}\label{eq:capnorm}
+ C^a\subset x+O_a(1)M_F(x).
+\end{equation}
+Indeed \(C^{2a}\) contains both \(C^a\) and \(x+M_F(x)\)
+and has volume \(O_a(s_F(x))\). In coordinates putting \(M_F(x)\)
+in John position, a cone over an equatorial disk bounds the distance
+from \(x\) to every point of \(C^{2a}\). The centre of a John ellipsoid
+of \(C\) satisfies \(s_F(x)\gtrsim |C|\), by John's theorem.
+
+We shall use
+\begin{equation}\label{eq:wetclassic}
+ s_F(x)\asymp v_F(x),\qquad
+ |W_F(u)|\lesssim |F|(u/|F|)^{2/(\dim F+1)}
+ \quad (u>0).
+\end{equation}
+The latter is the classical wet-part bound of Bárány and
+Larman~\cite{BL}, also recorded in~\cite[Theorem~6.3]{Bar}.
+In dimension one it follows from the lengths of two intervals.
+For the first comparison any half-space containing \(x\)
+contains at least half its symmetric region.
+For the converse choose \(l=\dim F\) vectors \(p_i\) in the polar
+of \(F-x\) maximizing their absolute determinant \(\Delta\).
+In the coordinates \(u_i=p_i\cdot u\), the set \(F-x\)
+lies in \(\{u_i\le1\}\) and contains \(\{\sum_i|u_i|\le1\}\).
+Indeed every vector in the polar has coefficients bounded by one
+in the chosen basis. The half-space \(\sum_i u_i\ge0\) cuts off
+volume \(O_l(1/\Delta)\) in the original coordinates, and the
+symmetric region has volume at least \(c_l/\Delta\).
+
+One consequence of~\eqref{eq:wetclassic} is the following count.
+In a \(k\)-dimensional body \(F\), caps of volumes comparable to \(u\)
+containing subsets of volume \(\gtrsim u\) of bounded multiplicity
+number at most
+\begin{equation}\label{eq:basiccount}
+                      C (|F|/u)^\rho.
+\end{equation}
+Indeed all the caps are in \(W_F(Cu)\).
+
+\begin{lemma}\label{lem:charge}
+Let \(D=K\cap\{z\le0\}\) in coordinates \((u,z)\) with
+\(u\in\R^k\). If points \(y_i\in D\) satisfy
+\(s_K(y_i)\asymp t\), then each has a measurable set of volume
+\(\gtrsim t\) in \(D\cap W_K(t)\) contained in
+\(y_i+\alpha M_K(y_i)\) for a fixed \(\alpha<1\).
+Consequently their number is \(O(|D\cap W_K(t)|/t)\)
+if these contracted regions have bounded multiplicity.
+\end{lemma}
+
+\begin{proof}
+Fix \(y=y_i\), \(M=M_K(y)\).
+Take a horizontal line through \(y\) and the nearer of its
+two endpoints \(x\) in \(K\), so \(x-y\in M\).
+For small fixed \(\eta>0\) consider
+\[
+          P=(1-\eta)x+\eta(y+\tfrac12 M).
+\]
+This set lies in \(y+(1-\eta/2)M\). At least half its volume
+lies in \(D\). We show \(P\subset W_K(t)\).
+For \(v\in P\), \(M_K(v)\subset 2M\) by~\eqref{eq:mac}.
+Take a supporting linear functional at \(x\), with oscillation
+two on \(M\). Its value at \(v\) differs from the supporting
+value by at most \(2\eta\). Hence \(M_K(v)\) lies in the central
+strip of half-width \(2\eta\) in this functional.
+In John coordinates for \(M\) the strip cuts volume
+\(O(\eta)|M|\) from \(2M\). By~\eqref{eq:wetclassic} this gives
+\(v_K(v)\lesssim\eta t\), as required.
+\end{proof}
+
+Two bounded multiplicity criteria will be convenient. Suppose first
+that \(y_i\) lie in caps \(C_i\) of a covering at scale \(t\) and
+\(s_K(y_i)\asymp t\). If several of the above contracted regions
+contain a common point, their bodies and centres are comparable
+by~\eqref{eq:mac}. Thus~\eqref{eq:capnorm} puts these caps inside
+a single set of volume \(O(t)\). The disjoint sets from the definition
+of a covering give bounded multiplicity. The same reasoning applies
+to any fixed contraction in place of \(\alpha\).
+Second, suppose the points all lie in a common horizontal section
+\(H\) and \(y_i+\tfrac15 M_H(y_i)\) have disjoint interiors.
+An intersection of the full contracted regions again gives
+comparable bodies. Intersecting their centred bodies with the
+horizontal vector space gives comparable sectional bodies, with
+centre differences in bounded multiples of these bodies. Sectional
+volume packing now gives bounded multiplicity.
+
+\subsection{Sections through a family of caps}
+
+We use two elementary facts about sections of a cap \(C\) of
+vertical width \(w\). Every horizontal section has area at most
+\(d|C|/w\), by joining it to the two vertical extremities.
+At distance at least \(c w\) from both extremities its area
+is comparable to \(|C|/w\), by joining a largest section to the
+extremities. In addition, if \(x\) is the John centre of
+a section \(S\) at distances \(l,r>0\) from the extremities, then
+\begin{equation}\label{eq:chord}
+  \max_{v\in M_K(x)} |v_z|\gtrsim\min(l,r),
+       \qquad s_K(x)\gtrsim |S|\min(l,r).
+\end{equation}
+To see this, join the extremities by a segment and let \(p\)
+be its intersection with \(S\). By John normalization
+\(x=\theta p+(1-\theta)q\) for \(q\in S\) and a fixed
+dimensional \(\theta>0\). Replacing \(p\) by the whole segment
+gives a chord through \(x\) with the stated vertical reach on
+both sides. The symmetric body also contains the centred John
+ellipsoid of \(S\), giving the volume bound by cones.
+
+Consequently for any collection of covering caps of volume
+comparable to \(t\), cut by one horizontal section at a fixed
+positive fraction of their widths from both ends, the resulting
+sections have subsets of bounded multiplicity of fixed positive
+relative area. Indeed their John centres have \(s_K\asymp t\)
+by~\eqref{eq:chord}. Half-sized John ellipsoids lie in the
+corresponding contracted regions, so the first multiplicity
+criterion applies.
+
+\begin{lemma}\label{lem:neighbors}
+For \(d\ge3\), \(0<t\le QT\) and a cap \(C\) of volume at most
+\(Bt\), the number of members of a covering at scale \(T\)
+meeting \(C\) is \(O(T^{-\rho})\).
+\end{lemma}
+
+\begin{proof}
+The case \(|C|=0\) follows by a small enlargement.
+Normalize the height in the direction of \(C\) so that
+\(0\le z\le1\) on \(K\), with both ends attained, and
+\(C=\{z\le w\}\cap K\). We may use volume-preserving coordinates.
+All meeting caps ending by \(8w\) lie in \(C^8\) of volume
+\(O(T)\), so there are \(O(1)\) of them. Group the others
+according to their maximum heights in dyadic intervals
+\([R,2R)\), so \(R>4w\). The section at \(R/2\) cuts them
+a fixed fraction of their widths from both ends. Their sections
+have area comparable to \(T/R\), while the section of \(K\)
+has area at most \(d\). The preceding observation
+and~\eqref{eq:basiccount} bound the number by \(O((R/T)^\rho)\).
+The sum is geometric since \(\rho>0\).
+\end{proof}
+
+\section{The volume entering one coarse cap}\label{sec:positive}
+
+Fix a cap \(D\) with \(T/B\le |D|\le BT\).
+Put \(D=K\cap\{z\le0\}\), and write \(H=K\cap\{z=0\}\).
+Take \(T\) sufficiently small that the section is interior.
+We have
+\begin{equation}\label{eq:deep}
+                  \max_{x\in H} s_K(x)\gtrsim T .
+\end{equation}
+Indeed the upper height of \(K\) above \(H\) is at least
+its lower depth below \(H\), since otherwise \(D\) would have
+volume at least \(2^{-d}\) by contraction towards the lowest
+point. Join the John centre of \(D\) to a highest point of \(K\).
+At the crossing of \(H\) the coefficient of the John centre is
+at least \(1/2\). By convexity a translated copy of the centred
+John ellipsoid scaled by this coefficient lies in \(K\).
+
+A fine covering cap \(C_i\) projects vertically to an interval
+of length \(w_i\). Discard those meeting \(D\) in volume zero.
+For caps with at least half their vertical interval in \(D\),
+a section at one quarter of their height from the lower end
+has area comparable to \(t/w_i\). By~\eqref{eq:chord} its John
+centre belongs to \(D\) with \(s_K\asymp t\).
+Lemma~\ref{lem:charge} and the first multiplicity criterion
+bound their total contribution by \(O(|D\cap W_K(t)|)\).
+
+The remaining caps have height intervals
+\([-\delta_i,w_i-\delta_i]\) with \(0<\delta_i<w_i/2\).
+They can enter \(D\) in a small fraction of their volume, and
+there can be many quite different caps inducing comparable
+sections in \(H\).
+
+\subsection{Two counts for a fixed section}
+
+Write \(S_i=C_i\cap H\), and let \(x_i\) be its John centre.
+Take a maximal subfamily with disjoint interiors of
+\(x_i+\tfrac15 M_H(x_i)\) and assign each unselected section
+to a selected one whose contracted region it meets.
+In one such group let \(S,x\) be the selected section and centre.
+Put
+\[
+       a=|S|,\qquad b=\max_{v\in M_K(x)}|v_z|,
+       \qquad s=s_K(x),\qquad \tau=t/s.
+\]
+We have \(s\asymp ab\), since the central section of a symmetric
+body is largest and the two cones to its extreme levels give the
+reverse bound. By~\eqref{eq:mac} in \(H\) and in \(K\),
+the centred sectional and full bodies at the \(x_i\) are comparable
+to those at \(x\). Also
+\begin{equation}\label{eq:group4}
+  |S_i|\asymp a\asymp |M_H(x)|,\quad
+  S_i\subset x+O(1)M_H(x),\quad
+  \delta_i\lesssim b,\quad s\lesssim t .
+\end{equation}
+Here~\eqref{eq:capnorm} applies in the section,
+\eqref{eq:chord} gives the bound on \(\delta_i\), and
+\(x_i+M_K(x_i)\subset C_i^2\) gives the last estimate.
+The same inclusion as for \(S_i\) holds with the two sections
+interchanged. In particular \(S_i\subset S^{O(1)}\) in \(H\),
+since the affine function defining \(S\) has bounded oscillation
+on \(M_H(x)\). Finally joining a section below zero to the upper
+extremity shows that its area is \(O(a)\), because that extremity
+is at least \(w_i/2\) above zero. Thus
+\begin{equation}\label{eq:pair}
+                      |C_i\cap D|\lesssim a\delta_i\lesssim t/\tau.
+\end{equation}
+
+We prove the following estimate, keeping the dependence on \(s\).
+The two counts in the proof refine the section argument for the
+weighted cap inequality in~\cite[Section~2]{Nie}.
+\begin{lemma}\label{lem:single}
+In dimension \(d\ge3\) the sum of \(|C_i\cap D|\) over this group is at most
+\(C t\tau^{\rho-1}\). In dimension two the bound is \(C t\tau^{-1}(1+|\log\tau|)\).
+\end{lemma}
+
+\begin{proof}
+Take dyadic classes \(w\le w_i<2w\) and
+\(\delta\le\delta_i<2\delta\). Write
+\[
+                X=w/b,\qquad Y=\delta/b .
+\]
+The number \(N\) in this class satisfies
+\begin{equation}\label{eq:counts}
+ N\lesssim
+ \min\left\{\frac{\tau}{X},
+       \left(\frac{X^d}{\tau Y^{d-1}}\right)^\rho\right\}.
+\end{equation}
+
+For the first count write \(C_i=\{g_i\le1\}\cap K\) with
+\(g_i\) affine of gradient \(p_i\) and minimum zero on \(K\).
+Let \(y_i\) be the full John centre of \(C_i\). The sets of slopes
+\[
+             P_i=p_i+c M_K(y_i)^\circ
+\]
+have volume comparable to \(1/t\), by John normalization, and
+bounded multiplicity for a fixed small \(c\).
+Here the superscript \(\circ\) means the polar centred at zero.
+For \(q\in P_i\), the affine function \(g_q\) with gradient \(q\)
+and minimum zero satisfies
+\[
+          \tfrac12 g_i-1\le g_q\le 2g_i+1
+                    \quad\text{on }K .
+\]
+Indeed \(y_i+(v-y_i)/(1+g_i(v))\in C_i^2\), so
+\eqref{eq:capnorm} gives
+\(|(q-p_i)\cdot(v-y_i)|\le(1+g_i(v))/4\)
+for small \(c\). Subtracting the minimum proves the assertion.
+If several slope sets contain \(q\), the corresponding caps are
+contained in a constant enlargement of any one of them.
+The disjoint sets of volume at least \(t/B\) give the multiplicity bound.
+
+For these \(q\) we have \(0\le g_q\lesssim1\) on \(S\) and on
+the respective \(C_i\), using~\eqref{eq:group4} and the bounded
+oscillation of \(g_i\) on \(M_K(x_i)\).
+The horizontal components of the slopes therefore occupy volume
+\(O(1/a)\) by John normalization of \(S\). For fixed horizontal
+component, any two such slopes differ vertically by \(O(1/w)\).
+Indeed their functions differ by a bounded amount at \(x\).
+At the upper end of the cap corresponding to the larger vertical
+slope, the function with that slope is bounded, and the other
+is nonnegative. The height is at least \(w/2\).
+It follows that \(N\lesssim t/(aw)\asymp\tau/X\).
+
+For the second count cut all the caps again, now at height \(w/4\).
+The new sections \(F_i\) have area comparable to \(t/w\)
+and have subsets of bounded multiplicity of comparable area,
+by the observations after~\eqref{eq:chord}.
+We claim that
+\begin{equation}\label{eq:swap}
+                   \left|\operatorname{conv}\bigcup_i F_i\right|
+                   \lesssim a(w/\delta)^k .
+\end{equation}
+In horizontal coordinates take arbitrary \(v_i\in F_i\)
+and choose \(v_i'\) from the lower end of \(C_i\).
+Then
+\[
+ u_i=\alpha_i v_i+(1-\alpha_i)v_i'\in S_i,\qquad
+ \alpha_i=\frac{\delta_i}{\delta_i+w/4}\asymp \delta/w .
+\]
+For any two choices, exchange the upper points. Both
+\(u_i'=u_i+\alpha_i(v_j-v_i)\) and
+\(u_j'=u_j+\alpha_j(v_i-v_j)\) belong to \(H\)
+by convexity. For the nonnegative affine function \(g\)
+defining \(S\) in \(H\), we have
+\[
+ \frac{g(u_i')}{\alpha_i}+\frac{g(u_j')}{\alpha_j}
+ =\frac{g(u_i)}{\alpha_i}+\frac{g(u_j)}{\alpha_j}
+ \lesssim\frac1{\alpha_i}+\frac1{\alpha_j}.
+\]
+Thus the two new points are in a constant enlargement of \(S\).
+If \(S=H\) take \(g=0\). In John coordinates for \(S\)
+this gives \(|v_i-v_j|\lesssim w/\delta\),
+also for two choices from the same section, proving~\eqref{eq:swap}.
+Each \(F_i\) remains a cap of this convex hull.
+The count~\eqref{eq:basiccount} gives
+\(N\lesssim(a(w/\delta)^k w/t)^\rho\),
+as claimed in~\eqref{eq:counts}.
+
+For \(d\ge3\) the two expressions in~\eqref{eq:counts} balance at
+\(X=\tau^{2/d}Y^\rho\). Summation over dyadic \(X\)
+therefore costs \(O(\tau^\rho Y^{-\rho})\).
+Multiply by \(a\delta\asymp sY\) from~\eqref{eq:pair}
+and sum \(Y\lesssim1\) to obtain the result.
+For \(d=2\) use instead the bound
+\(N\lesssim\min(\tau/X,1)\). Here \(X\gtrsim1\)
+since \(x_i+M_K(x_i)\subset C_i^2\), whose vertical width
+is at most \(2w_i\).
+Summing the minimum over these widths gives
+\(O(1+|\log\tau|)\). Multiplication by \(sY\) and summation in
+\(Y\) prove the planar estimate.
+\end{proof}
+
+\subsection{Grouping the centres by their full symmetric volume}
+
+The preceding lemma treats one selected section \(S\).
+There can be many such sections with small \(s\).
+We now group them using the full symmetric volume on \(H\).
+By~\eqref{eq:deep} and \(t\le QT\) there is a point
+\(x_*\in H\) with \(s_K(x_*)\ge 2^d c_* t\)
+for a fixed \(c_*>0\).
+For each selected centre \(x\) take \(y=x\) if \(s_K(x)\ge c_*t\).
+Otherwise move on the segment from \(x\) towards \(x_*\) until
+\(s_K(y)=c_*t\). This is possible by continuity of the symmetric
+volume, which follows by integrating the two indicators of
+opposite translates of \(K\). Moreover if
+\(y=(1-\lambda)x+\lambda x_*\), then
+\(M_K(y)\supset\lambda M_K(x_*)\), hence \(\lambda\le1/2\).
+Thus
+\begin{equation}\label{eq:affil}
+ s_K(y)\asymp t,\quad
+ M_K(x)\subset 2M_K(y),\quad x-y\in M_H(y).
+\end{equation}
+The last inclusion follows by reflection along the segment.
+
+Select a maximal subfamily of the \(y\)'s with disjoint interiors
+of \(y+\tfrac15 M_H(y)\), and assign each \(y\) to a selected
+centre \(y_0\) whose contracted region it meets, allowing
+assignment to itself. Lemma~\ref{lem:charge} and its second
+multiplicity criterion bound the number of selected \(y_0\) by
+\(O(|D\cap W_K(t)|/t)\).
+
+Fix \(y_0\) and put \(A=|M_H(y_0)|\).
+For every section \(S\) assigned to it, by~\eqref{eq:mac}
+and~\eqref{eq:affil} we have
+\[
+    S\subset H\cap(y_0+C M_H(y_0)),\qquad
+    c/\tau\le a/A\le C.
+\]
+For the lower bound use
+\(b\lesssim\max_{v\in M_K(y_0)}|v_z|\asymp t/A\)
+and \(ab\asymp t/\tau\).
+The selected sections \(S\) have subsets of area comparable to
+\(a\) of bounded multiplicity. Indeed their John ellipsoids
+contracted by \(1/5\) have disjoint interiors.
+They remain caps of the displayed body of area \(O(A)\).
+For \(\tau\in[\lambda,2\lambda)\) we may therefore count
+the sections by~\eqref{eq:basiccount}, grouping by dyadic \(a/A\).
+Their number is \(O(\lambda^\rho)\) for \(d\ge3\) and
+\(O(1+|\log\lambda|)\) for \(d=2\).
+Here \(\lambda\gtrsim1\) by~\eqref{eq:group4}.
+
+Lemma~\ref{lem:single} now gives, per selected \(y_0\), the bounds
+\[
+         Ct\lambda^{2\rho-1}\quad(d\ge3),\qquad
+         Ct\lambda^{-1}(1+|\log\lambda|)^2\quad(d=2)
+\]
+for this class. The sums in \(\lambda\) converge in dimensions
+two and three. Including the caps treated before~\eqref{eq:group4}
+and summing over \(y_0\) proves
+\begin{equation}\label{eq:local}
+             \sum_i |C_i\cap D|\lesssim |D\cap W_K(t)|
+             \qquad(d=2,3).
+\end{equation}
+
+\subsection{Truncation and the global estimate}
+
+For \(d\ge4\), stop the sum at \(\lambda=\Lambda\ge2\)
+using dyadic classes. The resulting contribution, summed over the
+coarse covering, is at most
+\[
+ C J(T,t)
+ \begin{cases}
+   1+\log\Lambda,&d=4,\\
+   \Lambda^{(d-4)/d},&d>4.
+ \end{cases}
+\]
+By~\eqref{eq:pair} each omitted intersection has volume at most
+\(Ct/\Lambda\). By Lemma~\ref{lem:neighbors} a given fine cap
+has at most \(CT^{-\rho}\) such neighbours. The number of fine
+caps is \(O(|W_K(t)|/t)\). This follows from their disjoint
+sets in \(W_K(Bt)\) and wet-part scale comparison
+\cite[Corollary~7.3]{Bar}.
+Also \(|W_K(t)|\lesssim |W_K(\min(t,T))|\le J(T,t)\)
+by the same comparison and \(t\le QT\).
+Thus the omitted sum is \(O(T^{-\rho}J(T,t)/\Lambda)\).
+Taking \(\Lambda=T^{-1/2}\) proves the asserted upper bound
+in dimension four and gives the right power of \(T\) above it.
+We now sharpen the latter estimate.
+
+\section{The sharp logarithmic factor in higher dimensions}
+\label{sec:sharp}
+
+Assume \(d\ge5\) and put
+\[
+ \ell=\log(1/T),\qquad
+ \nu=\frac{1}{2\rho(d-1)}=\frac{d}{2(d-2)(d-1)}.
+\]
+We prove the bound
+\begin{equation}\label{eq:sharp}
+       I(T,t)\lesssim J(T,t)\, T^{-(d-4)/(2d)}\ell^{-\nu}.
+\end{equation}
+The estimate in Section~\ref{sec:positive} counted a fine cap
+only at the base of each coarse cap. A fine cap that extends far
+beyond this base also produces wet volume at each intermediate
+height. To use all the heights, we must bound how many coarse caps
+can receive credit for the same wet point. We do this first.
+
+\subsection{An estimate for enlarged coarse caps}
+
+Apply volume-preserving affine normalization so that \(K\) contains
+and is contained in concentric balls of dimensional radii.
+For a unit vector \(n\), write
+\(z_n(y)=n\cdot y-\min_K n\cdot v\), and for a cap \(D\)
+write \(g_D\) for its defining affine function, with minimum
+zero and threshold one. Denote the multiplicity of the coarse
+covering by \(M_T(x)=\sum_D\ind_D(x)\).
+
+\begin{lemma}\label{lem:sum}
+Fix \(x\in K\), \(0<R\lesssim1\), and consider dyadic \(L\ge1\).
+Let \(\mathcal D_L(x)\) consist of the coarse caps \(D\)
+with \(g_D(x)\le L\) for which there exists a unit vector \(n\)
+satisfying
+\[
+ \max_D z_n\asymp R,\quad
+ \operatorname{osc}_D z_n\asymp R,\qquad
+ z_n(x)\le c_0 R/L^d .
+\]
+The comparison constants are fixed, and \(c_0\) is sufficiently
+small depending on them and on \(d,B\). The direction may depend
+on \(D,L,x\). Then
+\begin{equation}\label{eq:sum}
+ \sum_L L^{-(d-2)}\#\mathcal D_L(x)
+       \lesssim(1+|\log R|) M_T(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a counted pair \(D,L\), write \(z=z_n\) and form
+\[
+       F=K\cap\{g_D/(C_0 L)+z/s\le1\}
+\]
+with \(|F|=T\) and \(s\lesssim R\).
+To justify this choice, a fixed enlargement \(D^A\) has
+volume at least \(2T\) for large enough \(A=A(d,B)\)
+and small \(T\). Indeed the height fraction of \(D\) in its own
+direction is \(O(T^{1/d})\), by contraction of \(K\) to a lowest
+point. From a largest section of \(D\) towards the highest point
+of \(K\), the next \(A-1\) cap widths have sections of
+area at least a fixed fraction of that largest area.
+Also \(\max_{D^A} z\lesssim R\) by contraction towards a minimum
+of \(g_D\). Thus \(C_0\ge4A\) and \(s\) a sufficiently large
+multiple of \(R\) give a set containing \(D^A\).
+The quantity on the left of the defining inequality
+is strictly below one at \(x\) whenever
+\(s\ge4c_0R/L^d\). At this lower endpoint the volume is below
+\(T\) for small \(c_0\), by the slab estimate immediately below.
+Thus no equality hyperplane in this range contains all of \(K\),
+and continuity gives the choice.
+
+Write \(r=s/R\). For any \(s>0\), the cap \(D^{C_0 L}\) has volume \(O(L^d T)\)
+and \(z\)-width at least \(cR\). Hence its part in \(z\le s\)
+has volume \(O(r L^d T)\), so \(r\gtrsim L^{-d}\).
+With the prescribed \(c_0\) this gives \(z(x)\le s/4\).
+Consequently \(x\in F\), and
+\begin{equation}\label{eq:compression}
+      x+c r(D-x)\subset F\subset D^{C_0L},\qquad z(F)\subset[0,s]
+\end{equation}
+for a fixed small \(c>0\).
+Assign the pair to a covering cap \(D'\) containing \(F\),
+which exists by the covering property. Since \(|F|\asymp|D'|\),
+the width of \(D'\) in every direction is at most a fixed
+multiple of that of \(F\), by John normalization of \(F\)
+and the cone volume bound. In particular \(g_D\lesssim L\)
+on \(D'\) and the \(z\)-width of \(D'\) is \(O(rR)\).
+
+Fix \(D'\) and use its John coordinates, so that \(|D'|\asymp1\)
+and also \(|D|\asymp1\) in these coordinates.
+By~\eqref{eq:compression} and the last width comparison
+the diameter of \(D\) is comparable to \(1/r\).
+For fixed \(L\) and a dyadic class \(r\asymp r_0\),
+the number assigned is at most
+\begin{equation}\label{eq:reverse}
+          C\min\{r_0^{-(d-2)},\,L^{d-1}r_0\}.
+\end{equation}
+To prove the first estimate, note that all the caps are in
+a ball of radius \(O(1/r_0)\) about \(x\).
+Choose for each a coordinate of width \(\asymp1/r_0\),
+then a level from a common grid of bounded cardinality cutting
+the middle half of that interval. At each chosen section
+the caps have sections of area \(\asymp r_0\) with subsets
+of bounded multiplicity and comparable area, by~\eqref{eq:chord}
+and the observation following it. They remain caps in the
+section of the intersection of \(K\) with the ball. This section
+has area \(O(r_0^{-k})\). The count~\eqref{eq:basiccount}
+gives \(O(r_0^{-d\rho})\), as asserted.
+
+For the other estimate take the patches of slopes from the proof
+of Lemma~\ref{lem:single}, now for the caps \(D\).
+They have volume comparable to one and bounded multiplicity.
+Every corresponding function \(g_q\) is \(O(L)\) on \(D'\),
+hence \(|q|\lesssim L\) in these coordinates.
+Partition the caps again by a wide coordinate, this time choosing
+two grid levels separated by at least \(c/r_0\) in the middle
+half of their projection. For fixed remaining slope components,
+at each level the difference of any two functions \(g_q\)
+is constant on the section. It is \(O(1)\) in absolute value
+by testing on each cap in turn, since both functions are
+nonnegative and each is bounded on its own cap.
+The remaining slope coordinate therefore ranges over length
+\(O(r_0)\). Integration proves the second estimate in~\eqref{eq:reverse}.
+
+The number of possible dyadic classes of \(r\) for this \(D'\)
+is \(O(1+|\log R|)\). Indeed take the orthogonal principal axes
+of its John ellipsoid in the original coordinates, with lengths
+\(l_i\) of the semiaxes, and let \(u_i\) be the widths of \(D\)
+on these axes. Some \(i\) satisfies \(|n_i|u_i\gtrsim R\)
+by the lower bound on \(\operatorname{osc}_D z\).
+We have \(|n_i|l_i\lesssim rR\) and \(r u_i\lesssim l_i\)
+by~\eqref{eq:compression}. Thus \(R\lesssim l_i/r\lesssim1\),
+using the bounded diameter of \(K\). This proves the assertion
+without fixing \(n\) in advance.
+For each class the weighted sum of~\eqref{eq:reverse} in \(L\)
+is bounded, by summing \(\min\{(r_0L)^{-(d-2)},r_0L\}\).
+The possible \(D'\) all contain \(x\), proving~\eqref{eq:sum}.
+\end{proof}
+
+\subsection{The wet volume at intermediate heights}
+
+Write \(\omega=(d-4)/(2d)>0\).
+We may suppose \(t/T\le T^\gamma\) for a sufficiently small
+constant \(\gamma=\gamma(d)>0\). Indeed the one-scale
+\(L^2\) bound in~\cite[Theorem~2.1 and Corollary~2.2]{Nie}
+gives \(\int_K M_s^2\lesssim |W_K(s)|\) for the multiplicity
+of either covering, by the disjoint sets in its definition
+and wet-part scale comparison. Thus
+\(I/J\lesssim (1+T/t)^{d/2}\) by Cauchy--Schwarz and
+\cite[Corollary~7.3]{Bar}, enough when \(d\gamma/2<\omega\).
+
+For the crossing pairs in Section~\ref{sec:positive}
+keep the dyadic class \(\tau\asymp\lambda\).
+Now group the pairs further, as follows.
+For a fine cap \(C\) write \(C=\{z_n\le v\}\cap K\).
+As in Lemma~\ref{lem:neighbors}, coarse caps \(D\) meeting
+\(C\) and ending by \(8v\) contribute \(O(J)\) altogether,
+since each \(C\) has only \(O(1)\) such neighbours.
+Group the others by dyadic \(\max_D z_n\asymp R\), so that
+\(\operatorname{osc}_D z_n\asymp R\) as well.
+The proof of that lemma gives, using~\eqref{eq:pair},
+\begin{equation}\label{eq:tailR}
+        I_{\lambda,R}\lesssim
+        J (R/T)^\rho/\lambda
+\end{equation}
+for the sum over these pairs.
+
+Use \(g_D\) as vertical coordinate for the section argument
+with the base at height one, and set
+\(W\asymp\operatorname{osc}_C g_D\) dyadically.
+In Lemma~\ref{lem:single} we then have \(b\le1\)
+since \(g_D\ge0\) on \(K\).
+In particular \(X\gtrsim W\), so the first count in~\eqref{eq:counts}
+sums to \(O(\tau/W)\) in the allowed \(X\)'s at each \(Y\).
+Repeating the summation over \(Y\) and the selected groups yields
+\begin{equation}\label{eq:firstW}
+ I_{\lambda,R,W}
+ \lesssim J\lambda^{2\rho-1}\lambda^{2/d}/W .
+\end{equation}
+
+Take \(H_0=T^{-\gamma/(4d^2)}\). For \(W\ge H_0\) we claim
+\begin{equation}\label{eq:secondW}
+ I_{\lambda,R,W}\lesssim
+ J(1+|\log R|)\frac{W^{d-2}}{\lambda\ell}.
+\end{equation}
+Consider every dyadic \(j\) from \(8\) to \(H_0^{1/2}\).
+For each pair \(D,C\) form the cap
+\[
+     E=K\cap\{g_C/u+g_D/j\le1\},\qquad |E|=t ,
+\]
+where \(u\ge4\) is chosen by continuity.
+At \(u=4\) the volume is \(O(tj/W)<t\) by the width
+and volume bounds for \(C^4\), and at large \(u\) it is at
+least \(|D|\ge T/B\). Each \(p\in C\cap D\) belongs to \(E\),
+and
+\[
+             p+c(j/W)(C-p)\subset E.
+\]
+In particular \(E\) has vertical width comparable to \(j\).
+Since \(E\) contains \(D\cap\{z_n\le uv/2\}\),
+contraction of \(D\) about \(p\) gives
+\[
+            t\gtrsim T\min\{1,uv/R\}^{d}.
+\]
+Thus all \(x\in E\) satisfy \(z_n(x)\lesssim R(t/T)^{1/d}\).
+For sufficiently small \(T\), this is at most \(c_0 R/j^d\).
+Also \(g_D(x)\le j\), and \(E\subset W_K(t)\).
+
+For fixed \(D,j,W\), the half-sized John ellipsoids of the
+caps \(E\) have multiplicity \(O((W/j)^{d-2})\).
+Indeed those containing a point have comparable centred Macbeath
+bodies at their John centres and are contained in a common
+translate of a symmetric body of volume \(O(t)\) and vertical
+width \(\asymp j\), by~\eqref{eq:mac} and~\eqref{eq:capnorm}.
+The preceding contraction about \(p\in E\) puts all the \(C\)'s
+in a common dilate by \(O(W/j)\) of that body.
+In the section at vertical height \(W/4\), taking the class
+\(W\le\operatorname{osc}_C g_D<2W\), these caps have sections
+of area \(\asymp t/W\), with subsets of bounded multiplicity.
+The common dilate has sectional area
+\(O((W/j)^k t/j)\). Applying~\eqref{eq:basiccount} as
+in~\eqref{eq:reverse} proves the multiplicity bound.
+Here and in the earlier section estimates we can complete the prescribed
+height coordinate to volume-preserving coordinates.
+
+Each half-sized ellipsoid has volume \(\gtrsim t\).
+Let \(N\) be the number of pairs in the class.
+For each \(j\), integrating the multiplicity bound gives
+\[
+        t N\lesssim (W/j)^{d-2}
+          \int_{W_K(t)} \#\mathcal D_j(x)\dd x .
+\]
+One can equivalently take the measurable count of the caps
+actually represented by ellipsoids at \(x\) on the right.
+Summing in \(j\) and using Lemma~\ref{lem:sum} proves
+\(tN\ell\lesssim W^{d-2}(1+|\log R|)J\).
+This gives~\eqref{eq:secondW} by~\eqref{eq:pair}.
+
+All pairs with \(W<H_0\) together contribute
+\(O(J \ell^2 H_0^{d-2})\), negligible in~\eqref{eq:sharp}.
+To check this, use an inner cap of \(C\) with volume \(ct\)
+for a fixed \(0<c<1/B\) and take its half-sized John ellipsoid.
+These ellipsoids lie in \(W_K(t)\) and have bounded multiplicity
+over \(C\), by~\eqref{eq:capnorm} and the first criterion
+following Lemma~\ref{lem:charge}.
+Their points satisfy \(z_n\le v\lesssim R(t/T)^{1/d}\),
+by the same contraction of \(D\) towards a point of \(C\cap D\)
+with a slightly enlarged fine cap \(C^2\).
+Also \(g_D\le1+2H_0\) on \(C\).
+Apply Lemma~\ref{lem:sum} at the next dyadic level
+and integrate as above with these ellipsoids, using
+\(|C\cap D|\lesssim t\). There are only \(O(\ell)\)
+classes of \(R\), since the volume of \(D\) forces \(R\gtrsim T\)
+in the normalized body. This gives the stated bound.
+
+\subsection{Balancing the three counts}
+
+Summing the minimum of~\eqref{eq:firstW} and~\eqref{eq:secondW}
+geometrically on either side of
+\[
+        W=\lambda^{2/d}
+                  \left(\frac{\ell}{1+|\log R|}\right)^{1/(d-1)}
+\]
+gives, for \(W\ge H_0\) combined,
+\[
+ I_{\lambda,R}^{\rm large}
+ \lesssim J\lambda^{2\rho-1}
+                   \left(\frac{1+|\log R|}{\ell}\right)^{1/(d-1)} .
+\]
+Take the minimum with~\eqref{eq:tailR}.
+The two powers of \(\lambda\) have opposite signs for \(d>4\).
+Summing the geometric series gives
+\[
+ \sum_\lambda I_{\lambda,R}^{\rm large}
+ \lesssim J (R/T)^\omega
+                    \left(\frac{1+|\log R|}{\ell}\right)^\nu .
+\]
+Finally the remaining dyadic sum converges at zero because
+\(\omega>0\), proving~\eqref{eq:sharp}.
+
+\section{Two sectors with different length scales}\label{sec:body}
+
+For the rest of the proof \(d\ge4\). We construct the bodies before
+imposing the volume normalization. Put
+\[
+ \sigma=\frac{d-2}{2},\qquad
+ \beta=\frac{(d-2)(d-1)}d,\qquad
+ T=h^{d/2},\quad t=\eps^{d/2},\quad \ell=\log(1/T).
+\]
+Take \(h>0\) small, fix it and then let \(\eps\to0\).
+The notation \(o_h\) refers to this last limit.
+Constants in comparisons are independent of \(h,\eps\).
+
+The long sector has length of order one. The short sector has length
+of order \(a\) and its transverse radius grows at rate \(\delta\),
+starting at \(b\). Set
+\begin{equation}\label{eq:parameters}
+ b=\chi h,\quad
+ (\delta,a)=
+ \begin{cases}
+   (\delta_0,L_0\sqrt h),&d=4,\\
+   (\ell^{-1/\beta},\sqrt h\,\ell^{1/(d-2)}),&d\ge5 .
+ \end{cases}
+\end{equation}
+Here \(\chi,\delta_0\) are small positive constants, and \(L_0\)
+is a large constant. In both cases
+\begin{equation}\label{eq:balance}
+        \delta^{d-1} a^d\asymp T,\qquad
+        \delta^\beta a^{d-2}\asymp h^\sigma,\qquad b\ll \delta a .
+\end{equation}
+For \(d\ge5\) the first two comparisons are equalities.
+The choice \(\ell\delta^\beta=1\) in these dimensions balances
+the wet volume near the short sector's end against the contributions
+from the different lengths in the long sector.
+
+\subsection{The angular sections}
+
+In \(\R^{d-1}\) write \(u=(u_1,u_\perp)\), let \(\mathbb B\)
+be the unit ball and let \(e_1\) be the first coordinate vector.
+Take a polytope \(P_h\) with
+\[
+                 (1-h)\mathbb B\subset P_h\subset\mathbb B.
+\]
+For instance intersect the half-spaces \(n\cdot u\le1-h\)
+over a finite \(\sqrt h\)-net of unit normals.
+
+We also need an unbounded convex set \(G\) with a circular end
+and finitely many plane faces beyond that end. For unit vectors
+\(\omega_i\) in \(\R^{d-2}\) chosen so that
+\(\max_i\omega_i\cdot w\ge0.99|w|\) for all \(w\), let \(G\)
+be given by
+\begin{align}
+ \theta\cdot q&\le1
+       &&(|\theta|=1,\ \theta_1\le-0.9),\label{eq:round}\\
+ L_i(q)&:=c_i+0.8q_1-0.6\omega_i\cdot q_\perp\ge0
+       &&(0.955<c_i<0.965).\label{eq:flat}
+\end{align}
+The finite offsets are chosen in general position with each other,
+the plane \(q_1=-0.9\) and the sphere. More explicitly the gradients
+of the defining functions of surfaces through any common point
+are linearly independent. This can be arranged successively,
+avoiding coincidences with affine intersections already formed
+and tangencies to their spherical sections. Only finitely many
+offsets are excluded at each step.
+
+For \(q_1\ge-0.9\), the planar inequalities imply
+\(|q_\perp|\le(0.965+0.8q_1)/0.594\). Substitution into
+\(\theta\cdot q\) in~\eqref{eq:round} gives an upper bound
+decreasing in \(q_1\), strictly below one at \(-0.9\)
+by the Euclidean norm bound there. In fact
+\begin{equation}\label{eq:slack}
+       1-\theta\cdot q\gtrsim 1+|q|
+        \qquad(q\in G,\ q_1\ge-0.9,\ \theta_1\le-0.9).
+\end{equation}
+For \(q_1\le-0.9\),~\eqref{eq:round} is equivalent to
+\(|q|\le1\). Indeed if the direction of \(q\) lies in the
+specified patch use that direction. Otherwise testing at
+\(\theta_1=-0.9\) with the remaining component along \(q_\perp\)
+gives a scalar product greater than \(|q_1|/0.9\).
+Thus
+\[
+      H=G\cap\{q_1\le-0.9\}
+       =\mathbb B\cap\{q_1\le-0.9\}\cap\bigcap_i\{L_i\ge0\}.
+\]
+The set \(H\) contains the whole part of the ball in \(q_1\le-0.99\).
+
+\subsection{Definition of the body}
+
+In coordinates \(x=(u,z)\), put \(v=u+ze_1\), \(p(z)=b+\delta z\).
+Take a small constant \(c>0\), for example \(1/(100\sqrt d)\),
+and then \(0<\eta<c^2/1000\). Let \(K\) be the set defined by
+\begin{equation}\label{eq:K}
+ \begin{split}
+ &0\le z\le1,\qquad u\in2(z+b)P_h,\qquad v\in p(z)G,\\
+ &|u_i|\le 2b+c z\quad(2\le i\le d-1),\\
+ &a+u_1\ge0,\qquad 8a+u_1-(2-\eta)z\ge0.
+ \end{split}
+\end{equation}
+All conditions are intersections of half-spaces. The volume is
+bounded above and below by positive constants, using a fixed
+small open region near \(u=(2-\eta/2)ze_1\), \(1/4<z<1/2\),
+for the lower bound. We take \(\delta_0<c/100\), so also
+\(\delta<c/100\) for small \(h\) in the other dimensions.
+
+Write \(K_-\) for the part \(v_1\le-0.9p(z)\), and \(K_+\)
+for the opposite part. By~\eqref{eq:slack} the latter is a
+polytope, hence
+\begin{equation}\label{eq:plus}
+ |K_+\cap W_K(t)|\le |W_{K_+}(t)|
+       =O_h(t(1+|\log t|)^{d-1})=o_h(\eps).
+\end{equation}
+We use the usual polytope estimate, for example~\cite[eq.~(1.1)]{BR}.
+In \(K_-\) we have exactly the parametrization
+\begin{equation}\label{eq:minus}
+ v=p(z)q,\quad q\in H,\qquad
+ 0\le z\le z_*(q):=\frac{a+bq_1}{1-\delta q_1}\asymp a .
+\end{equation}
+Indeed \(|u|\le z+p(z)\), all transverse coordinates are at most
+\(p(z)\) in absolute value, and only the first of the last two
+cuts in~\eqref{eq:K} is active here.
+
+\subsection{Fine wet volume in the short sector}
+
+We give the volume estimate with a logarithmic weight needed
+at the transition from \(K_-\) to \(K_+\).
+For \(x\in K_-\) put
+\[
+    s=z/z_*(q),\qquad
+    \Lambda(x)=\min\{s,1-s,1,\min_i L_i(q)\}.
+\]
+Values on the boundary may be ignored. For each fixed \(N\ge0\),
+\begin{align}
+ \int_{K_-\cap W_K(t)}(1+|\log\Lambda(x)|)^N\dd x
+       &\lesssim_N \eps\,\delta^\beta a^{d-2},\label{eq:total}\\
+ |K_-\cap W_K(t)\cap\{z\le u\}|
+       &\lesssim\eps\big(b^\beta u^{1-2/d}
+                         +\delta^\beta u^{d-2}\big)
+                          \quad(u>0).\label{eq:short}
+\end{align}
+
+First, writing \(\Lambda_H(q)=\min(1,\min_i L_i(q))\), we have
+\begin{equation}\label{eq:Hwet}
+ \int_{\{q\in H:s_H(q)\le r\}}(1+|\log\Lambda_H(q)|)^N\dd q
+                \lesssim_N r^{2/d}\qquad(r>0).
+\end{equation}
+Here \(s_H\) is the symmetric volume from
+Section~\ref{sec:packing}. Put \(l_0=-0.9-q_1\) and \(l_i=L_i(q)\).
+For the ball alone the symmetric volume is at least
+\(c(1-|q|^2)^{d/2}\), by a centred box with radial width
+comparable to \(1-|q|\) and transverse widths comparable to
+\(\sqrt{1-|q|}\).
+Imposing each linear cut retains a fraction at least
+\(c\min(1,l_i)\) of the current symmetric region.
+Indeed one intersects with a central strip of this relative
+width or larger, and parallel section areas decrease away from
+the centre by Brunn--Minkowski. Consequently
+\[
+ s_H(q)\gtrsim
+          (1-|q|^2)^{d/2}\prod_{i\ge0}\min(1,l_i).
+\]
+Near any point of the sphere in \(H\), use \(1-|q|^2\)
+and the active linear slacks as part of a coordinate system,
+with bounded Jacobians, by general position. The other slacks
+are bounded below locally. Integration in the first coordinate
+gives the upper bound \(Cr^{2/d}\prod l_i^{-2/d}\) for its
+allowed length, using just the active slacks in the product.
+These powers are integrable even with the logarithmic weight.
+Away from the sphere the same estimate follows from
+\(\ind_{\{\prod\min(1,l_i)\le C r\}}
+ \le (C r/\prod\min(1,l_i))^{2/d}\)
+in the linear slack coordinates. A finite cover proves~\eqref{eq:Hwet}.
+
+In the linear coordinates \((v,z)\) of determinant one,
+the symmetric volume at the point~\eqref{eq:minus} satisfies
+\begin{equation}\label{eq:symmetricshort}
+ s_K(x)\gtrsim p(z)^{d-1}a s(1-s)s_H(q).
+\end{equation}
+To see this take \(y\in M_H(q)\), \(|\alpha|\le c_1 a s(1-s)\),
+and the displacements
+\[
+   (\delta q\,\xi+c_1p(z)y,\ \xi),\qquad
+   \xi=\begin{cases}
+       \alpha,&s\le1/2,\\
+       \alpha+c_1 p(z)y_1/(1-\delta q_1),&s>1/2 .
+   \end{cases}
+\]
+For a sufficiently small constant \(c_1\), \(z+\xi\ge0\)
+and \(p(z+\xi)\ge p(z)/2\), as \(|\xi|\le C c_1 z\).
+Thus the new angular coordinate lies in \(H\).
+The slack in the first cut is initially
+\((1-\delta q_1)(z_*(q)-z)\). In the second case the term
+involving \(y_1\) cancels in its change, and in the first
+case the initial slack is comparable to \(a\).
+The displacements therefore preserve~\eqref{eq:minus}, and
+the determinant of the linear shear in \(\alpha\) is one.
+This proves~\eqref{eq:symmetricshort}.
+
+Finally use coordinates \(q,s\), with Jacobian
+\(p(z)^{d-1} z_*(q)\) and \(p(z)\asymp b+\delta a s\).
+Applying~\eqref{eq:Hwet} and \(s_K(x)\le2t\)
+bounds the weighted integral in~\eqref{eq:total} by
+\[
+ C_N\eps\, a^{1-2/d}\int_0^1
+      (b+\delta a s)^\beta
+      \frac{(1+|\log(s(1-s))|)^N}{(s(1-s))^{2/d}}\dd s .
+\]
+This gives~\eqref{eq:total} since \(b\le\delta a\) and
+\(\beta+1-2/d=d-2\). With \(N=0\), integration up to
+\(s\le Cu/a\) proves~\eqref{eq:short}, using the total bound
+if \(u\gtrsim a\).
+
+\section{The sum against the wet part}\label{sec:exampleupper}
+
+For a coarse cap \(D\) write \(m_D=\max_D z\).
+Call \(D\) long if \(m_D\ge Aa\), for a sufficiently large
+constant \(A\) depending only on \(d,B,c,\eta\).
+The others are short. We prove
+\begin{equation}\label{eq:J}
+       J(T,t)\lesssim
+       \begin{cases}
+          \eps h^\sigma \ell,&d=4,\\
+          \eps h^\sigma,&d\ge5 .
+       \end{cases}
+\end{equation}
+There are at most \(B|K|/T\) coarse caps, so by~\eqref{eq:plus}
+the contribution from \(K_+\) is negligible for sufficiently small
+\(\eps\) at fixed \(h\).
+
+\subsection{The reach of a long cap}
+
+\begin{lemma}\label{lem:reach}
+If \(D\) is long and \(x=(u,s)\in D\cap K_-\), then \(s\,m_D\lesssim h\).
+\end{lemma}
+
+\begin{proof}
+Take \(y=(v,m)\in D\) with \(m=m_D\), using \(v\) here
+for the horizontal coordinate. The second cut gives
+\(v_1\ge(2-\eta)m-8a\ge(2-2\eta)m\).
+As \(|v|\le2(m+b)\), we have \(|v_\perp|\le c m/2\)
+for large \(A\) and small \(h\), by the choice of \(\eta\).
+In particular the transverse bounds in~\eqref{eq:K}
+have slack \(\gtrsim m\) at \(y\). All the affine inequalities
+defining \(p(m)G\), written after multiplying by \(p(m)\),
+also have slack \(\gtrsim m\) there, by the positive first
+component of \(v+me_1\) and the transverse bound.
+The first cut has slack at least \(m\) there, and the second
+has slack \(\gtrsim a\) at \(x\).
+
+For \(1/3\le\lambda\le2/3\) write
+\((w,z)=(1-\lambda)x+\lambda y\).
+We have \(z\asymp m\), and
+\(2(z+b)-|w|\gtrsim s+b\) by \(|u|\le s+p(s)\).
+If \(s\le C_0 h m\), the result follows from \(m\le1\).
+Otherwise take \(C_0\) large, so that
+\[
+                  4(1-h)^2(z+b)^2-|w|^2\gtrsim ms .
+\]
+Set \(\xi=\min(s,a^2/m)\), \(e=v/|v|\), and add to \(w\)
+at each level the displacements
+\[
+       \alpha e+q,\qquad |\alpha|\le c_1\xi,\qquad
+       q\perp e,\qquad |q|\le c_1\sqrt{m\xi}.
+\]
+All points remain in \(K\) for sufficiently small fixed \(c_1\).
+Indeed \(\sqrt{m\xi}\le a\), so the preceding affine
+inequalities persist. In the squared norm the term
+\(2w\cdot q\) is \(O((s+b)|q|)\).
+If \(b>s\) the assertion already holds, so take \(b\le s\).
+The squared norm increases by at most \(C c_1 ms\).
+The inner ball of radius \(2(1-h)(z+b)\) at this level
+therefore contains the new points.
+
+The resulting set is centrally symmetric about \((x+y)/2\)
+and has volume comparable to \(m\xi(m\xi)^{(d-2)/2}\).
+The half-space defining \(D\) contains the centre, giving
+\[
+               (\min(ms,a^2))^{d/2}\lesssim |D|\le Bh^{d/2}.
+\]
+The constant is independent of \(L_0\). By taking \(L_0\)
+large for \(d=4\), and \(h\) small otherwise, we exclude \(a^2\)
+as the minimum.
+\end{proof}
+
+\begin{lemma}\label{lem:length}
+For \(Aa\le R\le1\), the number of coarse caps with
+\(R\le m_D\le2R\) is \(O((R/\sqrt h)^{d-2})\).
+\end{lemma}
+
+\begin{proof}
+A fixed positive fraction of each disjoint set from the covering
+lies in \(z\ge b_0R\) for a sufficiently small \(b_0=b_0(d,B)>0\).
+Indeed contraction of its cap towards a highest point by the
+factor \(1-b_0\) puts a fraction \((1-b_0)^d\) of the cap's
+volume there. The remainder has volume at most \(db_0BT\).
+Take \(db_0 B<1/(2B)\).
+The disjoint portions lie in \(W_K(BT)\).
+
+Scale all coordinates by \(1/R\), retaining \(u,z\)
+for the new coordinates. Write
+\(z_*=\min(2,1/R)\), \(\tau=BT/R^d\).
+In \(b_0/2\le z\le z_*\) the second cut
+\(u_1\ge(2-\eta)z-8a/R\) forces \(u_1\ge(2-2\eta)z\)
+by increasing \(A\).
+Inside the outer ball of radius \(2(z+b/R)\), this implies
+\(|u_\perp|\le cz/2\), so all constraints apart from the height,
+the second cut and the polytope \(2(z+b/R)P_h\) are redundant.
+
+The region between the outer ball and the inner ball
+of radius \(p_0(z)=2(1-h)(z+b/R)\) has volume \(O(h)\)
+in this range. In the inner ball for \(b_0\le z\le z_*\), put
+\[
+  r=p_0(z)-|u|,\qquad l=u_1-(2-\eta)z+8a/R,\qquad f=z_*-z.
+\]
+We claim \(v_{K/R}(u,z)\gtrsim r^{d/2} f l\)
+for positive \(r,l,f\).
+With \(e=u/|u|\), take the displacements
+\[
+ ((2(1-h)\alpha+\alpha')e+q,\ \alpha),\qquad
+ |\alpha|\le c_2 f,\quad|\alpha'|\le c_2 r,\quad
+ q\perp e,\quad |q|\le c_2\sqrt r .
+\]
+Here \(c_2\) is small depending on \(b_0\), so the heights
+stay in \([b_0/2,z_*]\). The available squared transverse radius
+is
+\[
+ (r-\alpha')\big(p_0(z)+4(1-h)\alpha+|u|+\alpha'\big)
+                   \gtrsim_{b_0} r.
+\]
+Thus the box lies in the inner cone and has volume comparable
+to \(f r^{d/2}\). Restricting to the central strip where the
+absolute change of \(u_1-(2-\eta)z\) is at most \(l\)
+keeps at least a fraction \(c_3 l\) by the strip argument
+in~\eqref{eq:Hwet}. This proves the depth bound.
+
+For fixed \(u_1,z\) the volume element in the other \(d-2\)
+coordinates after angular integration is bounded by \(C\dd r\).
+Indeed its density is a constant times
+\(|u|\,|u_\perp|^{d-4}\), bounded for \(d\ge4\).
+The scaled wet volume in the indicated slab is at most
+\[
+ O(h)+C\tau^{2/d}
+ \int_{b_0}^{z_*}(z_*-z)^{-2/d}\dd z
+ \int_0^8 l^{-2/d}\dd l\lesssim h/R^2 .
+\]
+Restoring scale and dividing by \(T\) gives the count.
+\end{proof}
+
+By the two lemmas and~\eqref{eq:short}, the long caps in the class
+\(R\le m_D\le2R\) contribute at most
+\[
+ C\eps (R/\sqrt h)^{d-2}
+ \big(b^\beta (h/R)^{1-2/d}+\delta^\beta(h/R)^{d-2}\big)
+ \lesssim \eps h^\sigma(R^\beta+\delta^\beta)
+\]
+in \(K_-\). The dyadic sum is \(O(\eps h^\sigma(1+\ell\delta^\beta))\),
+as required in~\eqref{eq:J}.
+
+\subsection{Short caps near the plane faces}
+
+For \(d=4\) all short caps together number \(O(a^d/T)=O(1)\)
+by their disjoint sets. Equation~\eqref{eq:total} thus suffices.
+Suppose now \(d\ge5\).
+The region \(K_-\) has volume \(O(\delta^{d-1}a^d)=O(T)\)
+by~\eqref{eq:minus}, and the part \(z\le C_0 b\) of \(K\)
+has volume \(O(b^d)=o(T)\) for any fixed \(C_0\).
+We can therefore discard \(O(1)\) caps, contributing
+\(O(\eps h^\sigma)\), and partition the others as follows.
+A portion of volume \(\gtrsim T\) of the disjoint set of each cap
+lies in one of the two regions
+\[
+ \begin{split}
+  P_0&=K_+\cap\{C_0 b\le z\le Aa,\ u_1\le 1.5z\},\\
+  P_1&=K_+\cap\{C_0 b\le z\le Aa,\ u_1\ge 1.5z\}.
+ \end{split}
+\]
+Assign it to either such region.
+
+For \(C_0\) a sufficiently large dimensional constant,
+\(P_0\) is a polytope with a bounded number of faces independent
+of \(h\). Indeed \(-z-0.9p(z)\le u_1\le1.5z\) and
+\(|u_\perp|\le\sqrt{d-2}(2b+cz)\) put the region inside the
+inner ball of radius \(2(1-h)(z+b)\).
+The only other constraints are finitely many planes by~\eqref{eq:slack}.
+
+Fix \(x\in K_-\) with \(\Lambda=\Lambda(x)>0\).
+We claim that all caps \(D\) containing \(x\) assigned to \(P_0\)
+satisfy
+\begin{equation}\label{eq:middle}
+       D\cap P_0\subset\{\,|v|\le C\delta a\Lambda^{-C}\,\}.
+\end{equation}
+Take \(y\in D\cap P_0\), and put \(V=|v(y)|/(\delta a)\).
+We need only consider \(V\) larger than a fixed constant,
+since \(|v(x)|\le p(z(x))\lesssim\delta a\).
+Use the linear coordinates \((v,z)\).
+On the middle third of \([x,y]\) one may add all displacements
+\[
+          |\Delta v|\le c_4\delta a\Lambda^2,\qquad
+          |\Delta z|\le c_4 a\Lambda^2
+\]
+with \(c_4\) a small fixed constant. Indeed the round inequalities
+\eqref{eq:round} after multiplication by \(p\) have slack
+\(\gtrsim|v(y)|\) at \(y\) by~\eqref{eq:slack}.
+The flat inequalities~\eqref{eq:flat} have slack at least
+\(p(z(x))\Lambda\gtrsim\delta a\Lambda^2\) at \(x\).
+Their coefficients of \(z\) in these coordinates are \(O(\delta)\).
+The remaining constraints in~\eqref{eq:K} have slack
+\(\gtrsim a\Lambda\) at \(x\), including the polytope constraints
+by the inner ball. This proves the assertion by affinity.
+
+The resulting symmetric set has volume at least
+\(c V\delta^{d-1} a^d\Lambda^{2(d-1)}\).
+Indeed after dividing \(v,z\) by \(\delta a,a\) respectively,
+the swept segment has length \(\gtrsim V\) and the added ball
+has radius \(\gtrsim\Lambda^2\).
+Half the volume is in \(D\), proving~\eqref{eq:middle}
+by~\eqref{eq:balance}.
+
+Clip \(P_0\) further by the box of radius \(C\delta a\Lambda^{-C}\)
+in \(v\)-coordinates. The resulting polytope has a bounded
+number of faces and volume at most \(C T\Lambda^{-C}\).
+The caps in question retain disjoint portions of volume
+\(\gtrsim T\) in this polytope, all in its wet part at \(BT\).
+Their number is \(O((1+|\log\Lambda|)^{d-1})\).
+For uniformity, triangulate the polytope into a bounded number
+of simplexes, for instance by the barycentric subdivision.
+Each wet point lies in the wet part of any simplex containing it.
+For a simplex of volume \(V'\) the wet part at \(BT\) has volume
+\(O(T(1+\log^+(V'/T))^{d-1})\) by affine invariance and the
+fixed simplex estimate used in~\eqref{eq:plus}.
+This proves the count. Integrating it by~\eqref{eq:total}
+bounds the \(P_0\) contribution by \(O(\eps h^\sigma)\).
+
+\subsection{Short caps reaching the positive sector}
+
+For a cap assigned to \(P_1\) let \(m=\max_{D\cap P_1} z\).
+Those with \(m\le C_1\sqrt h\) number \(O(1)\), by the volume
+available for their disjoint portions. For larger \(m\) and
+\(x\in D\cap K_-\), put \(s=z(x)\).
+We show
+\begin{equation}\label{eq:shortreach}
+                         s^{d-1} m\lesssim T.
+\end{equation}
+Take \(y\in D\cap P_1\) at height \(m\).
+On the middle third of \([x,y]\) all constraints have slack
+\(\gtrsim\min(s,m)\), in their affine forms with bounded gradients.
+For the round and flat constraints of \(G\) this follows at \(y\)
+from \(u_1(y)\ge1.5m\) and the transverse bounds, for \(C_0\)
+large. The polytope and transverse constraints have the required
+slack at \(x\), as do the second cut and the upper height bound.
+The first cut has slack at \(y\).
+The segment has length \(\gtrsim\max(s,m)\) by the first coordinates.
+Adding a ball of radius \(c_5\min(s,m)\) and using symmetry gives
+\[
+          \min(s,m)^{d-1}\max(s,m)\lesssim T.
+\]
+For \(C_1\) large this forces \(s<m\), proving~\eqref{eq:shortreach}.
+
+For \(m\asymp R\), with \(R\le Aa\), the disjoint portions
+lie in the wet part at \(BT\) of \(K\cap\{z\le2R\}\).
+By~\eqref{eq:wetclassic} the number of caps is
+\(O((R^d/T)^{(d-1)/(d+1)})\).
+In~\eqref{eq:short} we may use \(u=C(T/R)^{1/(d-1)}\)
+by~\eqref{eq:shortreach}. Since \(u\gtrsim\delta a\)
+and \(b=o(\delta^2 a)\), the first term there is bounded
+by the second. Relative to \(\eps\delta^\beta a^{d-2}\)
+the contribution is at most a constant times
+\[
+ (R^d/T)^{(d-1)/(d+1)}
+          \big((T/R)^{1/(d-1)}/a\big)^{d-2}.
+\]
+This grows geometrically in dyadic \(R\) and is bounded at \(R=Aa\)
+because \((d-1)/(d+1)<(d-2)/(d-1)\) for \(d>3\).
+This finishes the proof of~\eqref{eq:J}.
+
+\section{Intersections from the two sectors}
+
+It remains to exhibit many pairs contributing to the numerator.
+We use the following elementary observation throughout.
+In a \((d-1)\)-ball of radius \(p\) a cap of thickness
+\(w\le p\) has volume comparable to \(p^\sigma w^{d/2}\),
+by integration of transverse disks. The same expression is
+an upper bound up to a constant when \(w>p\).
+
+\subsection{Two families of test caps}
+
+Take a small fixed \(\kappa>0\) and then \(R_0>0\) small
+with \(R_0^2\le\kappa/100\). The constant \(\chi\) in
+\(b=\chi h\) is chosen small compared with \(\kappa,\delta_0\).
+For \(d\ge5\) use just \(R=R_0\) and \(U=a/4\).
+For \(d=4\) use the ranges
+\[
+ \mathcal R=\{R_0\,4^{-j}:j\ge0,\ R_0\,4^{-j}\ge Aa\},\qquad
+ \mathcal U=\{(a/4)\,4^{-k}:k\ge0,\ (a/4)\,4^{-k}\ge h/R_0\}.
+\]
+The indices \(j,k\) are integers. We may increase \(A\)
+by a fixed factor to secure the angular separations below.
+
+For the coarse tests take unit vectors \(\theta\) in a small
+fixed spherical patch about \(e_1\), and use the caps
+\begin{equation}\label{eq:coarsetest}
+        2(z+b)-\theta\cdot u
+             \le (\kappa h/R)(1-z/R).
+\end{equation}
+The left side is nonnegative on \(K\).
+Integration in \(0\le z\le R\) in the outer ball of~\eqref{eq:K}
+bounds the volume by \(C\kappa^{d/2} T\).
+For \(R/4\le z\le R/2\) these caps contain slices of the
+inner ball of radius \(2(1-h)(z+b)\) with thickness
+\(\kappa h/(4R)\) in direction \(\theta\).
+Indeed \(2h(z+b)\le\kappa h/(8R)\) there.
+By taking the patch sufficiently small depending on \(c,\eta\)
+and \(R/\sqrt h\) sufficiently large, all such slices have
+\(u_1>(2-\eta)z\) and \(|u_\perp|<cz/2\), so the other
+constraints of~\eqref{eq:K} hold. The integrated volume
+of these portions is at least \(c' T\).
+
+For the fine tests take a unit vector \(\phi\) with
+\(\phi_1\le-0.999\) and use
+\begin{equation}\label{eq:finetest}
+         p(z)-\phi\cdot (u+ze_1)\le w(1-z/U),
+       \qquad w=\kappa\eps\,\delta^{-(d-2)/d}/U .
+\end{equation}
+The left side is nonnegative by~\eqref{eq:round}.
+For sufficiently small \(\eps\) at fixed \(h\), we have \(w\ll b\).
+By~\eqref{eq:slack} the tests are then in \(K_-\).
+In fact the corresponding ball slices for \(v=u+ze_1\),
+of radius \(p(z)\) and thickness \(w(1-z/U)\),
+lie entirely in~\eqref{eq:minus}, because their normalized
+coordinates have \(q_1\le-0.99\) and \(z\le U\le a/4\).
+We have \(b\lesssim\delta U\) in all the indicated ranges.
+Thus the volume is bounded above by
+\[
+       C U(\delta U)^\sigma w^{d/2}=C\kappa^{d/2}t.
+\]
+Restricting to \(U/4\le z\le U/2\) gives a lower bound \(c't\).
+Choose \(\kappa\) small enough so that the two upper bounds
+are at most \(T\) and \(t\), respectively.
+
+For each length choose directions in the indicated patch with
+separations \(C\sqrt h/R\) and \(C\sqrt{w/(\delta U)}\),
+respectively. By maximal packing, the two numbers of directions
+can be taken at least constant multiples of
+\begin{equation}\label{eq:numbers}
+          (R/\sqrt h)^{d-2}\qquad\text{and}\qquad
+          (\delta U/w)^\sigma\asymp
+                         \delta^\beta U^{d-2}\eps^{-\sigma}.
+\end{equation}
+For large fixed \(C\), the portions in the middle height intervals
+used above are disjoint within each family. This follows because
+a normalized ball cap of relative thickness \(s\) lies within
+distance \(\sqrt{2s}\) of its direction, and the indicated height
+intervals for distinct lengths are disjoint up to endpoints.
+Assign each test to a cap of its covering containing it.
+The volume upper bound on a covering cap and these disjoint
+portions of comparable volume show that a bounded number
+are assigned to any one cap. Consequently \(I\) dominates,
+up to a constant factor, the sum of the intersections of all
+pairs of tests.
+
+\subsection{Volume at the common end}
+
+Every coarse test of length \(R\) contains the entire part of
+\(K\) in \(0\le z\le c_0 h/R\), for a fixed \(0<c_0<\kappa/32\).
+Indeed the left side in~\eqref{eq:coarsetest} is at most
+\(4(z+b)\), and \(\chi\) is sufficiently small.
+For \(RU\ge h\), the interval
+\[
+                 c_0 h/(2R)\le z\le c_0 h/R
+\]
+is below \(U/2\). The fine test contains full slices of thickness
+\(w/2\) there. For \(d\ge5\) use \(p(z)\ge b=\chi h\)
+at the single pair of lengths. Since the fine test volume is
+comparable to \(U(\delta U)^\sigma w^{d/2}\),
+the fraction of each fine test inside each coarse test is
+at least
+\[
+             c\,\frac{h}{a}\left(\frac{h}{\delta a}\right)^\sigma .
+\]
+The fine count times \(t\) is comparable to
+\(\eps\delta^\beta a^{d-2}\asymp\eps h^\sigma\),
+by~\eqref{eq:numbers} and~\eqref{eq:balance}.
+Multiplication by the coarse count and division by~\eqref{eq:J}
+therefore give
+\[
+ \frac IJ\gtrsim
+      h^{-\sigma}(h/a)^{d/2}\delta^{-\sigma}
+       = T^{-(d-4)/(2d)}\ell^{-d/(2(d-2)(d-1))}.
+\]
+This is the matching lower bound for~\eqref{eq:sharp}.
+
+For \(d=4\) use instead \(p(z)\ge\delta_0 z\).
+The same computation now gives intersection volume at least
+\(c t(h/(RU))^{d/2}\) for every choice of directions and
+\(RU\ge h\). Multiplication by~\eqref{eq:numbers} gives
+\(\gtrsim\eps h\) for each such pair of lengths.
+Every pair \(j,k\ge0\) with \(j+k\le\tfrac14\log_4(1/h)\)
+occurs and satisfies \(RU\ge h\) for small enough \(h\).
+It follows that \(I\gtrsim\eps h\ell^2\).
+Only one logarithm occurs in~\eqref{eq:J}, proving the assertion.
+
+We finish by prescribing the coarse scale after normalization.
+The bounds \(c_d\le |K|\le C_d\) from~\eqref{eq:K} are independent
+of the later choices of \(A,L_0,\kappa,\chi\), for small \(h\).
+Given a sufficiently small normalized scale \(T_0\), take
+\(T=h^{d/2}=c_d T_0\) and perform the preceding construction
+with covering constant \(B'=B C_d/c_d\).
+Dilate \(K\) to have volume one. Pulling the two coverings back
+gives scales \(|K|T_0\) and \(t=|K|t_0\), where \(t_0\) is the
+normalized fine scale. The coarse family satisfies our conditions
+at \(T\) with \(B'\), since it covers every cap up to volume
+\(|K|T_0\ge T\) and its volume bounds change by at most \(C_d/c_d\).
+The fine family satisfies the conditions at \(t\).
+The ratio is unchanged by dilation and the rate at \(T\)
+is comparable to that at \(T_0\).
+This proves Theorem~\ref{th:main}.
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked that methods developed for individual problems be tested
+on other open questions and that stronger conclusions be sought
+wherever possible. Here the section argument for common-cap
+kernels led us to determine the optimal loss in every dimension. Astra, an AI assistant from OpenAI, identified the problem,
+developed the construction and estimates, checked the calculations
+and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Bar}
+I. Bárány, Random points and lattice points in convex bodies,
+\emph{Bull. Amer. Math. Soc.} \textbf{45} (2008), 339--365.
+Theorem numbers refer to the
+\href{https://users.renyi.hu/~barany/cikkek/rsurv.pdf}{author's version}.
+
+\bibitem{BL}
+I. Bárány and D. G. Larman, Convex bodies, economic cap coverings,
+random polytopes, \emph{Mathematika} \textbf{35} (1988), 274--291.
+
+\bibitem{BR}
+I. Bárány and M. Reitzner, On the variance of random polytopes,
+\emph{Adv. Math.} \textbf{225} (2010), 1986--2001.
+\href{https://doi.org/10.1016/j.aim.2010.04.012}{doi:10.1016/j.aim.2010.04.012}.
+
+\bibitem{BS}
+I. Bárány and W. Steiger, On the variance of random polygons,
+\emph{Comput. Geom.} \textbf{46} (2013), 173--180.
+\href{https://people.cs.rutgers.edu/~steiger/comgeo1160-1.pdf}{Published paper}.
+
+\bibitem{Nie}
+Z. Nie, Sharp bounds for half-space averages and common-cap
+kernels, preprint, version 1.0 (2026).
+\href{https://github.com/GhoulRabbit/half-space-averages-common-cap-kernels/tree/v1.0}{Source and first release}.
+
+\bibitem{VV}
+A. Vázquez Velasco, \emph{kiwi-math-slopdrop}, research collection
+(2026), \href{https://doi.org/10.5281/zenodo.25137867}{doi:10.5281/zenodo.25137867}.
+See \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/69279361e565ff31d9214a0658c08e4cbc53d80b/results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md}{R191, The wet-part variance conjecture for random polytopes in arbitrary convex bodies}.
+\end{thebibliography}
+\end{document}
+
